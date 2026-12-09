@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 The Java Quality Gates Authors
+#
+# SPDX-License-Identifier: Apache-2.0
+
+# Formatting profile for the Java source that uses these quality gates.
+max-line-length: 120
+continuation: 0
+blank-lines: empty
+
+# Treat arguments to log.with and LOG.with as key-value pairs.
+key-value-methods: log.with,LOG.with
+
+# Existing documentation must name every declared parameter, type parameter, and thrown exception.
+javadoc-tags: on
+check-overloads: off

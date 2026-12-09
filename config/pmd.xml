@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+SPDX-FileCopyrightText: 2026 The Java Quality Gates Authors
+
+SPDX-License-Identifier: Apache-2.0
+-->
+
+<ruleset name="2pi Java analysis profile"
+    xmlns="http://pmd.sourceforge.net/ruleset/2.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0 https://pmd.sourceforge.io/ruleset_2_0_0.xsd">
+    <description>
+        Maximum-useful PMD profile for maintained 2pi Java projects. Defensive local-final findings are blocking.
+        The standard production-source task also loads the sibling annotation-only package-access rule. Other
+        enabled rules are assessment signals: current baseline entries may be baselined, but every new or stale
+        entry fails the analyzer-standing gate. 2π Code Humanizer owns mechanical source formatting.
+    </description>
+
+    <rule ref="category/java/bestpractices.xml">
+        <exclude name="AbstractClassWithoutAbstractMethod"/>
+        <exclude name="LooseCoupling"/>
+        <exclude name="OnDemandImport"/>
+        <exclude name="OneDeclarationPerLine"/>
+        <exclude name="UnitTestContainsTooManyAsserts"/>
+        <exclude name="UnusedFormalParameter"/>
+    </rule>
+
+    <rule ref="category/java/codestyle.xml">
+        <exclude name="AvoidProtectedFieldInFinalClass"/>
+        <exclude name="AvoidProtectedMethodInFinalClassNotExtending"/>
+        <exclude name="BooleanGetMethodName"/>
+        <exclude name="ClassNamingConventions"/>
+        <exclude name="CommentDefaultAccessModifier"/>
+        <exclude name="ControlStatementBraces"/>
+        <exclude name="CStyleArrayDeclaration"/>
+        <exclude name="FieldDeclarationsShouldBeAtStartOfClass"/>
+        <exclude name="FieldNamingConventions"/>
+        <exclude name="FinalParameterInAbstractMethod"/>
+        <exclude name="FormalParameterNamingConventions"/>
+        <exclude name="GenericsNaming"/>
+        <exclude name="LocalVariableDeclarationShouldBeAtStartOfBlock"/>
+        <exclude name="LocalVariableCouldBeFinal"/>
+        <exclude name="LocalVariableNamingConventions"/>
+        <exclude name="LongVariable"/>
+        <exclude name="MethodNamingConventions"/>
+        <exclude name="ModifierOrder"/>
+        <exclude name="OnlyOneReturn"/>
+        <exclude name="PackageCase"/>
+        <exclude name="ShortVariable"/>
+        <exclude name="TooManyStaticImports"/>
+        <exclude name="TypeParameterNamingConventions"/>
+        <exclude name="UnnecessaryBlock"/>
+        <exclude name="UnnecessaryFullyQualifiedName"/>
+        <exclude name="UnnecessaryImport"/>
+        <exclude name="UnnecessaryLocalBeforeReturn"/>
+        <exclude name="UnnecessaryModifier"/>
+        <exclude name="UnnecessarySemicolon"/>
+        <exclude name="UseDiamondOperator"/>
+        <exclude name="UselessParentheses"/>
+        <exclude name="UselessQualifiedThis"/>
+        <exclude name="VariableCanBeInlined"/>
+    </rule>
+    <rule ref="category/java/codestyle.xml/LocalVariableCouldBeFinal">
+        <properties>
+            <property name="ignoreForEachDecl" value="false"/>
+        </properties>
+    </rule>
+    <rule ref="category/java/design.xml">
+        <exclude name="AbstractClassWithoutAnyMethod"/>
+        <exclude name="AvoidCatchingGenericException"/>
+        <exclude name="LawOfDemeter"/>
+        <exclude name="UseObjectForClearerAPI"/>
+        <exclude name="LoosePackageCoupling"/>
+    </rule>
+
+    <rule ref="category/java/documentation.xml">
+        <exclude name="CommentRequired"/>
+        <exclude name="CommentSize"/>
+        <exclude name="UncommentedEmptyConstructor"/>
+        <exclude name="UncommentedEmptyMethodBody"/>
+    </rule>
+
+    <rule ref="category/java/errorprone.xml">
+        <exclude name="AvoidDuplicateLiterals"/>
+        <exclude name="AvoidCatchingNPE"/>
+        <exclude name="AvoidCatchingThrowable"/>
+        <exclude name="AvoidLosingExceptionInformation"/>
+        <exclude name="CheckSkipResult"/>
+        <exclude name="DontImportSun"/>
+        <exclude name="UselessOperationOnImmutable"/>
+        <exclude name="UselessPureMethodCall"/>
+    </rule>
+    <rule ref="category/java/errorprone.xml/AvoidDuplicateLiterals">
+        <properties>
+            <!-- Annotation strings are declaration metadata. Hoisting repeated rationales into constants would
+                 hide the policy at its use site and does not reduce runtime allocation. -->
+            <property name="skipAnnotations" value="true"/>
+        </properties>
+    </rule>
+
+    <rule ref="category/java/multithreading.xml">
+        <!-- This is a general Java profile, not a Jakarta EE managed-component profile. Libraries and test
+             harnesses may deliberately own threads; their actual lifecycle remains analyzable. -->
+        <exclude name="DoNotUseThreads"/>
+    </rule>
+
+    <rule ref="category/java/performance.xml">
+        <exclude name="UseArrayListInsteadOfVector"/>
+    </rule>
+
+    <rule ref="category/java/security.xml"/>
+</ruleset>

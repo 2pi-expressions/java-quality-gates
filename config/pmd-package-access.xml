@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+SPDX-FileCopyrightText: 2026 The Java Quality Gates Authors
+
+SPDX-License-Identifier: Apache-2.0
+-->
+
+<ruleset
+    xmlns="http://pmd.sourceforge.net/ruleset/2.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0 https://pmd.sourceforge.io/ruleset_2_0_0.xsd"
+    name="Shared explicit package access"
+>
+    <description>
+        Requires every maintained production declaration using Java package access to carry 2π Code Humanizer's explicit
+        marker. The impossible comment pattern prevents a comment from satisfying the rule. This ruleset is loaded
+        by the standard pmdMain task; it does not define or require a separate Gradle task.
+    </description>
+
+    <rule ref="category/java/codestyle.xml/CommentDefaultAccessModifier">
+        <properties>
+            <property
+                name="ignoredAnnotations"
+                value="com.twopiexpressions.humanizer.java.annotations.PackageAccess"
+            />
+            <property name="regex" value="a^"/>
+            <property name="checkTopLevelTypes" value="true"/>
+        </properties>
+    </rule>
+
+    <rule
+        name="PackageAccessReason"
+        language="java"
+        class="com.twopiexpressions.quality.gates.java.PackageAccessReasonRule"
+        message="@PackageAccess requires a concrete reason why package peers need access and private/protected are wrong."
+    >
+        <description>
+            Rejects missing, empty, underspecified, and known tautological reasons while leaving semantic truth to review.
+        </description>
+        <priority>1</priority>
+    </rule>
+</ruleset>
