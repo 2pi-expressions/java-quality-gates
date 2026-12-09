@@ -2,6 +2,7 @@
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 [![Build checks](https://github.com/2pi-expressions/java-quality-gates/actions/workflows/check.yml/badge.svg)](https://github.com/2pi-expressions/java-quality-gates/actions/workflows/check.yml)
+[![Maven Central](https://img.shields.io/maven-central/v/com.2pi-expressions.quality.gates/twopi-java-quality-gates)](https://central.sonatype.com/artifact/com.2pi-expressions.quality.gates/twopi-java-quality-gates)
 
 Static analysis is useful when a developer can tell which findings block a change and why. These reusable gates
 let Java builds apply that distinction consistently. A build can fail on defects and require explicit review
