@@ -8,8 +8,10 @@ Static analysis is useful when a developer can tell which findings block a chang
 let Java builds apply that distinction consistently. A build can fail on defects and require explicit review
 of other findings. The reports remain available for troubleshooting.
 
-The library supplies analyzer profiles and report verification for the Gradle Java conventions plugin.
-The library runs on Java 17 or newer. Build contributors can run its profile and report tests after the [source setup](#development-setup).
+For a Gradle build, apply the [Java quality convention](https://github.com/2pi-expressions/gradle-java-conventions#consumer-setup)
+and run `./gradlew check`. It configures the analyzers, adds the verification tasks, and brings in this
+library automatically. The library runs on Java 17 or newer and can also verify analyzer reports from other
+build tools.
 
 ## Review findings from AI-assisted changes
 
@@ -37,7 +39,7 @@ The verifier enforces three properties:
 2. every signal absent from the baseline is a new unassessed signal and fails; and
 3. every baseline entry absent from current reports is stale and fails until the baseline is deliberately shrunk.
 
-Each PMD and SpotBugs report task verifies its own report before it succeeds, so invoking `pmdMain` or
+In the Gradle convention, each PMD and SpotBugs task verifies its own report before it succeeds. Invoking `pmdMain` or
 `spotbugsMain` directly cannot bypass blocking findings or new unassessed signals. The module-wide
 `verifyAnalyzerStandings` task additionally compares the complete report set and rejects stale baseline entries.
 Report generation remains tolerant only long enough to produce the complete XML consumed by those gates.
