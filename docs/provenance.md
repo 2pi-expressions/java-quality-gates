@@ -41,7 +41,7 @@ understand what a failure means, and an agent helping with it should be able to
 point to the same rule and location. The release procedure is designed to stage
 the library with its sources and JavaDoc, so adopters can examine the exact
 version they are putting into a build.
-[Apply the gates](../README.md#apply-the-shared-rules) · [Build and release](releasing.md)
+[Apply the gates](../README.md#apply-the-shared-rules) · [Build and release](contributors/releasing.md)
 
 ## Learning from the same reports
 

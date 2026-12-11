@@ -60,7 +60,7 @@ approval identifies a specific finding.
 
 ## Development setup
 
-Use Gradle with JDK 25. See the [release guide](docs/releasing.md) for the Javadoc toolchain.
+Use Gradle with JDK 25. See the [release guide](docs/contributors/releasing.md) for the Javadoc toolchain.
 Put the required checkouts in one parent directory under these names.
 
 ```text
@@ -82,4 +82,4 @@ uses only the JDK at runtime. [License](LICENSE) · [Attribution](NOTICE)
 
 [How Java Quality Gates came to be](docs/provenance.md)
 
-[Build and release](docs/releasing.md)
+[Build and release](docs/contributors/releasing.md)
